@@ -1,5 +1,5 @@
 import morphdom from "morphdom"
-import { TurboStreamActions, StreamElement } from "@hotwired/turbo"
+import type { TurboStreamActions, StreamElement } from "@hotwired/turbo"
 
 // morphdom >= 2.6.2 replaces a DocumentFragment with its first element child,
 // so the children are moved into an element to keep all of them.
