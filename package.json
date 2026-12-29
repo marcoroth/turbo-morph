@@ -20,9 +20,10 @@
     "prerelease": "yarn build"
   },
   "devDependencies": {
-    "@hotwired/turbo": "^7.2.0",
+    "@hotwired/turbo": "^8.0.0",
     "@rollup/plugin-node-resolve": "^13.0.5",
     "@rollup/plugin-typescript": "^8.2.5",
+    "@types/hotwired__turbo": "^8.0.14",
     "concurrently": "^7.3.0",
     "rimraf": "^3.0.2",
     "rollup": "^2.57.0",
@@ -36,6 +37,6 @@
     "morphdom": ">= 2.6, < 2.7"
   },
   "peerDependencies": {
-    "@hotwired/turbo": ">= 7.2"
+    "@hotwired/turbo": ">= 8.0.0"
   }
 }

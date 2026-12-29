@@ -24,7 +24,7 @@
 
 `turbo-morph` is a [morphdom](https://github.com/patrick-steele-idem/morphdom) integration for [Turbo Streams](https://turbo.hotwired.dev/reference/streams). It provides a new Turbo Stream `morph` action.
 
-**Note:** Requires Turbo **7.2+**
+**Note:** Requires Turbo **8.0+**
 
 
 ```bash
@@ -38,6 +38,13 @@ import * as Turbo from '@hotwired/turbo'
 +import TurboMorph from 'turbo-morph'
 +TurboMorph.initialize(Turbo.StreamActions)
 ```
+
+> [!NOTE]
+> **TypeScript users:** `turbo-morph`'s type declarations reference types from `@hotwired/turbo`, which since Turbo 8 ships its types via the community-maintained [`@types/hotwired__turbo`](https://www.npmjs.com/package/@types/hotwired__turbo) package. It isn't a runtime dependency of `turbo-morph`, so if you consume the types you'll want to install it yourself:
+>
+> ```bash
+> yarn add --dev @types/hotwired__turbo
+> ```
 
 ## Example
 
