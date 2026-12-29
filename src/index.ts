@@ -10,8 +10,6 @@ function wrapChildren(fragment: DocumentFragment) {
   return container
 }
 
-// morphdom only uses the first node of the template, which can be a comment.
-// For example, Rails adds one in front of every partial in development.
 function withoutLeadingComments(fragment: DocumentFragment) {
   while (fragment.firstChild && isCommentOrBlank(fragment.firstChild)) {
     fragment.firstChild.remove()
