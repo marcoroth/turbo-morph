@@ -16,6 +16,43 @@ describe("morph", () => {
       assert.equal(container.innerHTML, '<div id="element" class="new"><p>a</p><p>b</p></div>')
       assert.equal(document.querySelector("#element"), element)
     })
+
+    it("should ignore comments in front of the element", async () => {
+      const container = await fixture('<div id="element" class="old"><p>old</p></div>')
+      const element = document.querySelector("#element")
+
+      await executeStream(
+        `<turbo-stream action="morph" target="element"><template><!-- BEGIN app/views/posts/_post.html.erb
+--><!-- another comment -->
+          <div id="element" class="new"><!-- kept --><p>new</p></div>
+        <!-- END app/views/posts/_post.html.erb --></template></turbo-stream>`,
+      )
+
+      assert.equal(container.innerHTML, '<div id="element" class="new"><!-- kept --><p>new</p></div>')
+      assert.equal(document.querySelector("#element"), element)
+    })
+
+    it("should ignore comments in front of a table row", async () => {
+      const container = await fixture('<table><tbody><tr id="row"><td>old</td></tr></tbody></table>')
+      const row = container.querySelector("tr")
+
+      await executeStream(
+        '<turbo-stream action="morph" target="row"><template><!-- comment --><tr id="row"><td>new</td></tr></template></turbo-stream>',
+      )
+
+      assert.equal(row.outerHTML, '<tr id="row"><td>new</td></tr>')
+      assert.equal(container.querySelector("tr"), row)
+    })
+
+    it("should ignore comments for every target", async () => {
+      const container = await fixture('<p class="target">a</p><p class="target">b</p>')
+
+      await executeStream(
+        '<turbo-stream action="morph" targets=".target"><template><!-- comment --><p class="target">new</p></template></turbo-stream>',
+      )
+
+      assert.equal(container.innerHTML, '<p class="target">new</p><p class="target">new</p>')
+    })
   })
 
   describe("children-only", () => {
