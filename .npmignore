@@ -21,4 +21,5 @@ yarn-error.log
 /node_modules
 /playground
 /src
+/test
 /assets

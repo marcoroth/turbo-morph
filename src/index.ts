@@ -1,13 +1,22 @@
 import morphdom from "morphdom"
 import { TurboStreamActions, StreamElement } from "@hotwired/turbo"
 
+// morphdom >= 2.6.2 replaces a DocumentFragment with its first element child,
+// so the children are moved into an element to keep all of them.
+function wrapChildren(fragment: DocumentFragment) {
+  const container = document.createElement("div")
+  container.appendChild(fragment)
+
+  return container
+}
+
 function morph(this: StreamElement) {
   const options = {
     childrenOnly: this.hasAttribute("children-only")
   }
 
   this.targetElements.forEach(element => {
-    morphdom(element, options.childrenOnly ? this.templateContent : this.templateElement.innerHTML, options)
+    morphdom(element, options.childrenOnly ? wrapChildren(this.templateContent) : this.templateElement.innerHTML, options)
   })
 }
 

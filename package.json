@@ -17,6 +17,7 @@
     "watch": "rollup -wc",
     "dev": "concurrently 'yarn run watch' 'yarn run start'",
     "clean": "rimraf dist",
+    "test": "vitest run",
     "prerelease": "yarn build"
   },
   "devDependencies": {
@@ -24,6 +25,7 @@
     "@rollup/plugin-node-resolve": "^13.0.5",
     "@rollup/plugin-typescript": "^8.2.5",
     "concurrently": "^7.3.0",
+    "jsdom": "^20.0.0",
     "rimraf": "^3.0.2",
     "rollup": "^2.57.0",
     "rollup-plugin-filesize": "^9.1.1",
