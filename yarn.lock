@@ -135,10 +135,10 @@
   resolved "https://registry.npmjs.org/@types/estree/-/estree-0.0.39.tgz"
   integrity sha512-EYNwp3bU+98cpU4lAWYYL7Zz+2gryWH1qbdDTidVd6hkiR6weksdbMadyXKXNPEkQFhXM+hVO9ZygomHXp+AIw==
 
-"@types/hotwired__turbo@^8.0.12":
-  version "8.0.12"
-  resolved "https://registry.npmjs.org/@types/hotwired__turbo/-/hotwired__turbo-8.0.12.tgz"
-  integrity sha512-SiQ2eG0thFV7A+XsKNS0H1h5FO67CRcD+iuB5PcohRwyyOXC8t6rgYsWzo698iXxfgF5XxLmegLWcEw+3I/93w==
+"@types/hotwired__turbo@^8.0.14":
+  version "8.0.17"
+  resolved "https://registry.yarnpkg.com/@types/hotwired__turbo/-/hotwired__turbo-8.0.17.tgz#debe793317485a6ae9fbd2c8d8054c33f46cad95"
+  integrity sha512-eUoxYU1EH6QJOVib9zAVcc8jxJ3P++E3ZyP5NldWW9D/D4PdGLzkb5xZdItIzDaILAxXOKgNHmq1yDs41T/NbA==
 
 "@types/node@*":
   version "14.14.25"
