@@ -10,9 +10,20 @@ function wrapChildren(fragment: DocumentFragment) {
   return container
 }
 
+// morphdom may remove `loading="lazy"` before `src`, which makes Turbo load the frame.
+// Removing `src` first avoids that request.
+function removeStaleFrameSource(fromElement: HTMLElement, toElement: HTMLElement) {
+  if (fromElement.localName === "turbo-frame" && !toElement.hasAttribute("src")) {
+    fromElement.removeAttribute("src")
+  }
+
+  return true
+}
+
 function morph(this: StreamElement) {
   const options = {
-    childrenOnly: this.hasAttribute("children-only")
+    childrenOnly: this.hasAttribute("children-only"),
+    onBeforeElUpdated: removeStaleFrameSource
   }
 
   this.targetElements.forEach(element => {
