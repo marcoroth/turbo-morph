@@ -1,9 +1,10 @@
-const path = require('path');
+import { fileURLToPath } from "node:url"
+import { defineConfig } from "vite"
 
-export default {
+export default defineConfig({
   resolve: {
     alias: {
-      'turbo-morph': path.resolve(__dirname, '../dist/index.js')
-    }
-  }
-}
+      "turbo-morph": fileURLToPath(new URL("../dist/turbo-morph.js", import.meta.url)),
+    },
+  },
+})
