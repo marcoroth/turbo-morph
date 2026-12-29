@@ -9,7 +9,7 @@
 *~
 
 README.md
-rollup.config.js
+rolldown.config.mjs
 vitest.config.mjs
 tsconfig.json
 webpack.config.js
