@@ -72,6 +72,16 @@ With Turbo Streams you can apply this option by adding the `[children-only]` att
 
 ## Usage with Rails
 
+If your application uses `@hotwired/turbo-rails`, you can import `Turbo` from there. You don't need to add `@hotwired/turbo` separately.
+
+```js
+// application.js
+import { Turbo } from '@hotwired/turbo-rails'
+
+import TurboMorph from 'turbo-morph'
+TurboMorph.initialize(Turbo.StreamActions)
+```
+
 The [`turbo_power-rails`](https://github.com/marcoroth/turbo_power-rails) gem ships a Rails helper for using `turbo_stream.morph` in your application. Check out the Getting Started section over there.
 
 
