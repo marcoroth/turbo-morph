@@ -1,80 +1,77 @@
-// @vitest-environment jsdom
+import { describe, it, assert } from "vitest"
+import { fixture, executeStream, registerAction } from "./test_helpers"
 
-import { beforeEach, expect, test } from "vitest"
-import { StreamActions } from "@hotwired/turbo"
-import { initialize } from "../src/index"
+registerAction()
 
-// Vitest keeps Node's own `CustomEvent` global, which jsdom's `dispatchEvent` rejects.
-globalThis.CustomEvent = document.defaultView.CustomEvent
+describe("morph", () => {
+  describe("default", () => {
+    it("should morph the target element itself", async () => {
+      const container = await fixture('<div id="element" class="old"><p>old</p></div>')
+      const element = document.querySelector("#element")
 
-initialize(StreamActions)
+      await executeStream(
+        '<turbo-stream action="morph" target="element"><template><div id="element" class="new"><p>a</p><p>b</p></div></template></turbo-stream>',
+      )
 
-const stream = async (attributes, template) => {
-  document.body.insertAdjacentHTML(
-    "beforeend",
-    `<turbo-stream action="morph" ${attributes}><template>${template}</template></turbo-stream>`
-  )
+      assert.equal(container.innerHTML, '<div id="element" class="new"><p>a</p><p>b</p></div>')
+      assert.equal(document.querySelector("#element"), element)
+    })
+  })
 
-  await document.querySelector("turbo-stream")?.renderPromise
-}
+  describe("children-only", () => {
+    it("should keep all template children", async () => {
+      const container = await fixture('<div id="element" class="kept"><p>old</p></div>')
+      const paragraph = container.querySelector("p")
 
-let container
+      await executeStream(
+        '<turbo-stream action="morph" target="element" children-only><template><p>a</p><p>b</p></template></turbo-stream>',
+      )
 
-beforeEach(() => {
-  document.body.innerHTML = "<main></main>"
-  container = document.querySelector("main")
-})
+      assert.equal(container.innerHTML, '<div id="element" class="kept"><p>a</p><p>b</p></div>')
+      assert.equal(container.querySelector("p"), paragraph)
+    })
 
-test("children-only keeps all template children", async () => {
-  container.innerHTML = `<div id="x" class="kept"><p>old</p></div>`
-  const paragraph = document.querySelector("p")
+    it("should morph multiple targets", async () => {
+      const container = await fixture('<div class="target"></div><section class="target"><p>old</p></section>')
 
-  await stream(`target="x" children-only`, `<p>a</p><p>b</p>`)
+      await executeStream(
+        '<turbo-stream action="morph" targets=".target" children-only><template><p>a</p><p>b</p></template></turbo-stream>',
+      )
 
-  expect(container.innerHTML).toBe(`<div id="x" class="kept"><p>a</p><p>b</p></div>`)
-  expect(document.querySelector("p")).toBe(paragraph)
-})
+      assert.equal(
+        container.innerHTML,
+        '<div class="target"><p>a</p><p>b</p></div><section class="target"><p>a</p><p>b</p></section>',
+      )
+    })
 
-test("children-only morphs every target", async () => {
-  container.innerHTML = `<div class="x"></div><ul class="x"><li>old</li></ul>`
+    it("should support text-only templates", async () => {
+      const container = await fixture('<div id="element"><p>old</p></div>')
 
-  await stream(`targets=".x" children-only`, `<p>a</p><p>b</p>`)
+      await executeStream(
+        '<turbo-stream action="morph" target="element" children-only><template>just text</template></turbo-stream>',
+      )
 
-  expect(container.innerHTML).toBe(
-    `<div class="x"><p>a</p><p>b</p></div><ul class="x"><p>a</p><p>b</p></ul>`
-  )
-})
+      assert.equal(container.innerHTML, '<div id="element">just text</div>')
+    })
 
-test("children-only supports text-only templates", async () => {
-  container.innerHTML = `<div id="x"><p>old</p></div>`
+    it("should support mixed text and element children", async () => {
+      const container = await fixture('<div id="element"><p>old</p></div>')
 
-  await stream(`target="x" children-only`, `just text`)
+      await executeStream(
+        '<turbo-stream action="morph" target="element" children-only><template>one <b>two</b> three</template></turbo-stream>',
+      )
 
-  expect(container.innerHTML).toBe(`<div id="x">just text</div>`)
-})
+      assert.equal(container.innerHTML, '<div id="element">one <b>two</b> three</div>')
+    })
 
-test("children-only supports mixed text and element children", async () => {
-  container.innerHTML = `<div id="x"><p>old</p></div>`
+    it("should empty the target for an empty template", async () => {
+      const container = await fixture('<div id="element"><p>old</p></div>')
 
-  await stream(`target="x" children-only`, `one <b>two</b> three`)
+      await executeStream(
+        '<turbo-stream action="morph" target="element" children-only><template></template></turbo-stream>',
+      )
 
-  expect(container.innerHTML).toBe(`<div id="x">one <b>two</b> three</div>`)
-})
-
-test("children-only empties the target for an empty template", async () => {
-  container.innerHTML = `<div id="x"><p>old</p></div>`
-
-  await stream(`target="x" children-only`, ``)
-
-  expect(container.innerHTML).toBe(`<div id="x"></div>`)
-})
-
-test("morphs the target element itself by default", async () => {
-  container.innerHTML = `<div id="x" class="old"><p>old</p></div>`
-  const element = document.getElementById("x")
-
-  await stream(`target="x"`, `<div id="x" class="new"><p>a</p><p>b</p></div>`)
-
-  expect(container.innerHTML).toBe(`<div id="x" class="new"><p>a</p><p>b</p></div>`)
-  expect(document.getElementById("x")).toBe(element)
+      assert.equal(container.innerHTML, '<div id="element"></div>')
+    })
+  })
 })
