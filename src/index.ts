@@ -10,6 +10,20 @@ function wrapChildren(fragment: DocumentFragment) {
   return container
 }
 
+// morphdom only uses the first node of the template, which can be a comment.
+// For example, Rails adds one in front of every partial in development.
+function withoutLeadingComments(fragment: DocumentFragment) {
+  while (fragment.firstChild && isCommentOrBlank(fragment.firstChild)) {
+    fragment.firstChild.remove()
+  }
+
+  return wrapChildren(fragment).innerHTML
+}
+
+function isCommentOrBlank(node: Node) {
+  return node.nodeType === Node.COMMENT_NODE || (node.nodeType === Node.TEXT_NODE && !node.textContent?.trim())
+}
+
 // morphdom may remove `loading="lazy"` before `src`, which makes Turbo load the frame.
 // Removing `src` first avoids that request.
 function removeStaleFrameSource(fromElement: HTMLElement, toElement: HTMLElement) {
@@ -27,7 +41,7 @@ function morph(this: StreamElement) {
   }
 
   this.targetElements.forEach(element => {
-    morphdom(element, options.childrenOnly ? wrapChildren(this.templateContent) : this.templateElement.innerHTML, options)
+    morphdom(element, options.childrenOnly ? wrapChildren(this.templateContent) : withoutLeadingComments(this.templateContent), options)
   })
 }
 
