@@ -13,7 +13,7 @@
   "scripts": {
     "start": "cd playground && yarn start",
     "prebuild": "yarn clean",
-    "build": "tsc --noEmit false --declaration true --emitDeclarationOnly true --outDir dist/types --jsx react && rolldown -c",
+    "build": "tsc --noEmit false --declaration true --emitDeclarationOnly true --outDir dist/types && rolldown -c",
     "watch": "rolldown -wc",
     "dev": "concurrently 'yarn run watch' 'yarn run start'",
     "clean": "rimraf dist",
@@ -29,7 +29,7 @@
     "playwright": "^1.65.2",
     "rimraf": "^3.0.2",
     "rolldown": "1.6.0",
-    "typescript": "^3.9.7",
+    "typescript": "7.0.2",
     "vite": "^8.4.2",
     "vitest": "^5.1.2"
   },
